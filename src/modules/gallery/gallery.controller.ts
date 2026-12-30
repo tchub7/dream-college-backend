@@ -23,7 +23,8 @@ const cookieOptions = {
 export const listGallery: RequestHandler = async (req, res) => {
   const result = await studentService.list(req.query as never, true);
   res.set('Cache-Control', 'public, max-age=60, stale-while-revalidate=300');
-  ok(res, 200, 'Gallery retrieved successfully', result.data, result.meta);
+  res.status(200);
+  ok(res, 'Gallery retrieved successfully', result.data, result.meta);
 };
 export const galleryDetail: RequestHandler = async (req, res) => {
   const student = await studentService.getBySlug(String(req.params.slug), true);
@@ -35,7 +36,8 @@ export const galleryDetail: RequestHandler = async (req, res) => {
     address: _address,
     ...publicData
   } = student;
-  ok(res, 200, 'Gallery student retrieved successfully', publicData);
+  res.status(200);
+  ok(res, 'Gallery student retrieved successfully', publicData);
 };
 export const requestVerification: RequestHandler = async (req, res) => {
   if (!env.WHATSAPP_PROVIDER_API_KEY)
@@ -55,7 +57,8 @@ export const requestVerification: RequestHandler = async (req, res) => {
     otpHash: hash(code),
     expiresAt: new Date(Date.now() + 5 * 60 * 1000),
   }); // Deliver code through the configured WhatsApp/SMS provider; never log the code.
-  ok(res, 202, 'If the number can be verified, a code has been sent', null);
+  res.status(202);
+  ok(res, 'If the number can be verified, a code has been sent', null);
 };
 export const verifyMobile: RequestHandler = async (req, res) => {
   const mobileHash = hash(req.body.mobile);
@@ -97,7 +100,8 @@ export const verifyMobile: RequestHandler = async (req, res) => {
     })
     .where(eq(mobileVerifications.id, verification.id));
   res.cookie('dc_mobile_access', token, cookieOptions);
-  ok(res, 200, 'Mobile number verified', null);
+  res.status(200);
+  ok(res, 'Mobile number verified', null);
 };
 export const privateGalleryDetail: RequestHandler = async (req, res) => {
   const token = req.headers.cookie
@@ -134,5 +138,6 @@ export const privateGalleryDetail: RequestHandler = async (req, res) => {
       'PRIVATE_ACCESS_DENIED',
     );
   void auditLogs; // Audit persistence is performed by the centralized audit sink in production.
-  ok(res, 200, 'Authorized student information retrieved', student);
+  res.status(200);
+  ok(res, 'Authorized student information retrieved', student);
 };

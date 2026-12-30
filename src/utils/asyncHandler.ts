@@ -1,6 +1,13 @@
-import type { RequestHandler } from 'express';
-export const asyncHandler =
-  (handler: RequestHandler): RequestHandler =>
-  (req, res, next) => {
-    Promise.resolve(handler(req, res, next)).catch(next);
+import type { Request, Response, NextFunction, RequestHandler } from 'express';
+
+type AsyncController = (
+  req: Request,
+  res: Response,
+  next: NextFunction,
+) => Promise<unknown>;
+
+export const asyncHandler = (controller: AsyncController): RequestHandler => {
+  return (req, res, next) => {
+    Promise.resolve(controller(req, res, next)).catch(next);
   };
+};
