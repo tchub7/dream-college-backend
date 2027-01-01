@@ -5,7 +5,10 @@ const schema = z.object({
   NODE_ENV: z
     .enum(['development', 'test', 'production'])
     .default('development'),
+  // port
   PORT: z.coerce.number().int().min(1).max(65535).default(4000),
+  HOST: z.string().default('0.0.0.0'),
+  //
   DATABASE_URL: z.string().url(),
   BETTER_AUTH_SECRET: z.string().min(32),
   BETTER_AUTH_URL: z.string().url(),
@@ -17,6 +20,7 @@ const schema = z.object({
   FACEBOOK_CLIENT_SECRET: z.string().optional(),
   EMAIL_PROVIDER_API_KEY: z.string().optional(),
   WHATSAPP_PROVIDER_API_KEY: z.string().optional(),
+  INITIAL_SUPER_ADMIN_EMAIL: z.string().email().optional(),
 });
 const parsed = schema.safeParse(process.env);
 if (!parsed.success)

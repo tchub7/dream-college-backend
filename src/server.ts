@@ -3,21 +3,23 @@ import { env } from './config/env.js';
 import { logger } from './config/logger.js';
 
 // Listen on all network interfaces so Render can reach the server.
-const server = app.listen(env.PORT, '0.0.0.0', () => {
+const server = app.listen(env.PORT, env.HOST, () => {
   logger.info(
     {
       port: env.PORT,
-      host: '0.0.0.0',
+      host: env.HOST,
+      enviroment: env.NODE_ENV,
     },
-    'Dream College API Started',
+    `server listing  http://localhost:${env.PORT}`,
   );
 });
 
 // Gracefully close the server during shutdown.
-const shutdown = () => {
+const shutdown = (signal: string) => {
+  logger.info({ signal }, 'Graceful shutdown initiated');
+
   server.close(() => {
-    logger.info('HTTP server closed');
-    process.exit(0);
+    logger.info('HTTP server closed successfully');
   });
 };
 

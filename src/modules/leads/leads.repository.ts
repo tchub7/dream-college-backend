@@ -1,7 +1,7 @@
 
 
 import { db } from '../../config/database.js';
-import { leads } from '../../db/schema/leads.schema.js';
+import { leads } from '../../db/schema/leads/leads.schema.js';
 import type { CreateLeadInput } from './leads.validation.js';
 
 

@@ -1,3 +1,4 @@
+import * as schema from './../db/schema/users/users.schema.js';
 import { betterAuth } from 'better-auth';
 import { drizzleAdapter } from '@better-auth/drizzle-adapter';
 
@@ -29,6 +30,10 @@ export const auth = betterAuth({
 
   database: drizzleAdapter(db, {
     provider: 'pg',
+    schema: {
+      ...schema,
+      user: schema.usersTable,
+    },
   }),
 
   secret: env.BETTER_AUTH_SECRET,
@@ -37,12 +42,25 @@ export const auth = betterAuth({
 
   trustedOrigins: [
     env.APP_URL,
-    ...(env.NODE_ENV === 'development' ? ['http://localhost:3000'] : []),
+    ...(env.NODE_ENV === 'development' ? ['http://localhost:4000'] : []),
   ],
 
   emailAndPassword: {
     enabled: true,
     requireEmailVerification: true,
+  },
+
+  // Users can register/sign in, but role assignment is only performed by the
+  // super-admin API (or the one-time configured bootstrap email).
+  user: {
+    additionalFields: {
+      role: {
+        type: 'string',
+        required: false,
+        input: false,
+        defaultValue: 'USER',
+      },
+    },
   },
 
   socialProviders,
