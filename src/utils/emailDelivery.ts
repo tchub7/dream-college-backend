@@ -38,7 +38,7 @@ export async function sendEmailOtpMessage(input: {
     });
   }
 
-  const endpoint = env.EMAIL_FROM_ADDRESS ?? DEFAULT_EMAIL_API_URL;
+  const endpoint = DEFAULT_EMAIL_API_URL;
   const subject = subjectForPurpose(input.type);
 
   const response = await fetch(endpoint, {

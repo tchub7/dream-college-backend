@@ -21,6 +21,11 @@ import {
 } from '../utils/legalConsent.js';
 import { sendEmail } from '../services/email.service.js';
 
+const normalizedAppUrl = env.APP_URL.replace(/\/+$/, '');
+const normalizedCorsOrigin = env.CORS_ORIGIN.replace(/\/+$/, '');
+const normalizedBetterAuthUrl = env.BETTER_AUTH_URL.replace(/\/+$/, '');
+const isProduction = env.NODE_ENV === 'production';
+
 const socialProviders = {
   ...(env.GOOGLE_CLIENT_ID && env.GOOGLE_CLIENT_SECRET
     ? {
@@ -61,17 +66,19 @@ export const auth = betterAuth({
     },
     defaultCookieAttributes: {
       httpOnly: true,
-      secure: env.NODE_ENV === 'production',
-      sameSite: 'lax',
+      secure: isProduction,
+      sameSite: isProduction ? 'none' : 'lax',
     },
   },
 
   secret: env.BETTER_AUTH_SECRET,
-  baseURL: env.BETTER_AUTH_URL,
+  baseURL: normalizedBetterAuthUrl,
 
   trustedOrigins: [
-    env.APP_URL,
-    ...(env.CORS_ORIGIN !== env.APP_URL ? [env.CORS_ORIGIN] : []),
+    normalizedAppUrl,
+    ...(normalizedCorsOrigin !== normalizedAppUrl
+      ? [normalizedCorsOrigin]
+      : []),
     ...(env.NODE_ENV === 'development'
       ? ['http://localhost:3000', 'http://localhost:4000']
       : []),

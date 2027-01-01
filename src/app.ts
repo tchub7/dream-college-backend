@@ -20,10 +20,12 @@ export const app = express();
 app.disable('x-powered-by');
 app.set('trust proxy', 1);
 
+const allowedCorsOrigin = env.CORS_ORIGIN.replace(/\/+$/, '');
+
 app.use(helmet({ crossOriginResourcePolicy: { policy: 'cross-origin' } }));
 app.use(
   cors({
-    origin: env.CORS_ORIGIN,
+    origin: allowedCorsOrigin,
     credentials: true,
     methods: ['GET', 'POST', 'PATCH', 'DELETE', 'PUT', 'OPTIONS'],
   }),

@@ -47,10 +47,11 @@ export const authController = {
 
     const { token, payload } = authService.acknowledgeConsent(parsed.data);
 
+    const isProduction = env.NODE_ENV === 'production';
     res.cookie(CONSENT_COOKIE_NAME, token, {
       httpOnly: true,
-      secure: env.NODE_ENV === 'production',
-      sameSite: 'lax',
+      secure: isProduction,
+      sameSite: isProduction ? 'none' : 'lax',
       maxAge: CONSENT_COOKIE_MAX_AGE_SECONDS * 1000,
       path: '/',
     });
