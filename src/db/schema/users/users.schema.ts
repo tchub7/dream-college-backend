@@ -1,3 +1,4 @@
+import { sql } from 'drizzle-orm';
 import {
   pgEnum,
   pgTable,
@@ -5,6 +6,7 @@ import {
   varchar,
   boolean,
   timestamp,
+  index,
   uniqueIndex,
   text,
 } from 'drizzle-orm/pg-core';
@@ -22,7 +24,7 @@ export const usersTable = pgTable(
     id: uuid('id').defaultRandom().primaryKey(),
     name: text('name').notNull(),
     email: varchar('email', { length: 255 }),
-    mobile: varchar('mobile', { length: 15 }),
+    mobile: varchar('mobile', { length: 20 }),
     role: userRoleEnum('role').notNull().default('USER'),
     image: text('image'),
     emailVerified: boolean('email_verified').notNull().default(false),
@@ -44,7 +46,10 @@ export const usersTable = pgTable(
   },
   (table) => [
     uniqueIndex('users_email_unique').on(table.email),
-    uniqueIndex('users_mobile_unique').on(table.mobile),
+    index('users_mobile_idx').on(table.mobile),
+    uniqueIndex('users_verified_mobile_unique')
+      .on(table.mobile)
+      .where(sql`${table.mobileVerified} = true AND ${table.mobile} IS NOT NULL`),
   ],
 );
 

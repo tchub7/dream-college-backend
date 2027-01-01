@@ -1,4 +1,3 @@
-import 'dotenv/config';
 import { z } from 'zod';
 
 const schema = z.object({
@@ -19,8 +18,16 @@ const schema = z.object({
   FACEBOOK_CLIENT_ID: z.string().optional(),
   FACEBOOK_CLIENT_SECRET: z.string().optional(),
   EMAIL_PROVIDER_API_KEY: z.string().optional(),
+  EMAIL_FROM_ADDRESS: z.string().min(1).default('Dream College <onboarding@resend.dev>'),
   WHATSAPP_PROVIDER_API_KEY: z.string().optional(),
   INITIAL_SUPER_ADMIN_EMAIL: z.string().email().optional(),
+  SUPABASE_URL: z.string().url().optional(),
+  SUPABASE_SERVICE_ROLE_KEY: z.string().min(1).optional(),
+  SUPABASE_STORAGE_BUCKET: z.string().min(1).default('dream-college'),
+
+  //
+  SEED_ADMIN_EMAIL: z.string().optional(),
+  SEED_ADMIN_PASSWORD: z.string().optional(),
 });
 const parsed = schema.safeParse(process.env);
 if (!parsed.success)

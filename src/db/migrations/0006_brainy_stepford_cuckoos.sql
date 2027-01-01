@@ -1,0 +1,2 @@
+DROP INDEX "users_verified_mobile_unique";--> statement-breakpoint
+CREATE UNIQUE INDEX "users_verified_mobile_unique" ON "users" USING btree ("mobile") WHERE "users"."mobile_verified" = true AND "users"."mobile" IS NOT NULL;

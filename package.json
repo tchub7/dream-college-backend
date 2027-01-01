@@ -4,29 +4,27 @@
   "description": "",
   "type": "module",
   "scripts": {
-    "dev": "tsx watch src/server.ts",
-    "start": "node dist/server.js",
+    "dev": "tsx --watch --env-file=.env src/server.ts",
+    "start": "tsc dist/server.js",
     "build": "tsc",
     "typecheck": "tsc --noEmit",
     "test": "vitest run",
     "db:generate": "drizzle-kit generate",
     "db:migrate": "drizzle-kit migrate",
-    "db:import:locations": "tsx src/scripts/import-locations.ts",
-    "db:push": "npx drizzle-kit push",
+    "db:import:locations": "tsx --env-file=.env src/scripts/import-locations.ts",
+    "db:push": "drizzle-kit push",
     "db:studio": "drizzle-kit studio",
-    "auth:generate": "auth generate --config src/config/auth.ts --adapter drizzle --dialect postgresql"
+    "auth:generate": "auth generate --config src/config/auth.ts --adapter drizzle --dialect postgresql",
+    "db:seed:admin": "tsx --env-file=.env src/scripts/seed.admin.ts"
   },
   "author": "",
   "license": "ISC",
   "dependencies": {
     "@better-auth/drizzle-adapter": "^1.7.31",
-    "argon": "^2.0.21",
     "argon2": "^0.45.3",
     "better-auth": "^1.7.31",
     "cors": "^2.8.6",
     "date-fns": "^4.4.0",
-    "dotenv": "^18.0.10",
-    "drizzle-kit": "^0.31.11",
     "drizzle-orm": "^0.45.4",
     "express": "^5.3.0",
     "express-rate-limit": "^8.7.6",
@@ -34,6 +32,7 @@
     "pg": "^8.23.1",
     "pino": "^10.4.0",
     "pino-http": "^11.0.0",
+    "resend": "^6.51.3",
     "zod": "^4.6.7"
   },
   "devDependencies": {
@@ -42,9 +41,10 @@
     "@types/node": "^26.6.12",
     "@types/pg": "^8.23.1",
     "@types/supertest": "^7.2.1",
+    "drizzle-kit": "^0.31.11",
     "pino-pretty": "^13.2.0",
     "supertest": "^7.3.2",
-    "tsx": "^4.23.16",
+    "tsx": "^4.23.18",
     "typescript": "^7.1.2",
     "vitest": "^5.1.2"
   }

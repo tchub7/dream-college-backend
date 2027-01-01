@@ -22,6 +22,34 @@
       "when": 1798787915300,
       "tag": "0002_hard_night_nurse",
       "breakpoints": true
+    },
+    {
+      "idx": 3,
+      "version": "7",
+      "when": 1798797778579,
+      "tag": "0003_add_user_consents",
+      "breakpoints": true
+    },
+    {
+      "idx": 4,
+      "version": "7",
+      "when": 1798804889727,
+      "tag": "0004_unified_auth_lazy_verification",
+      "breakpoints": true
+    },
+    {
+      "idx": 5,
+      "version": "7",
+      "when": 1798808178265,
+      "tag": "0005_spicy_princess_powerful",
+      "breakpoints": true
+    },
+    {
+      "idx": 6,
+      "version": "7",
+      "when": 1798808301656,
+      "tag": "0006_brainy_stepford_cuckoos",
+      "breakpoints": true
     }
   ]
 }

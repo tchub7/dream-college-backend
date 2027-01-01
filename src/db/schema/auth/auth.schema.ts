@@ -1,5 +1,14 @@
 import { relations } from 'drizzle-orm';
-import { pgTable, text, timestamp, index, uuid } from 'drizzle-orm/pg-core';
+import {
+  pgTable,
+  text,
+  timestamp,
+  index,
+  uniqueIndex,
+  uuid,
+  boolean,
+  varchar,
+} from 'drizzle-orm/pg-core';
 import { usersTable } from '../users/users.schema.js';
 
 export const session = pgTable(
@@ -76,10 +85,51 @@ export const verification = pgTable(
   ],
 );
 
+export const userConsents = pgTable(
+  'user_consents',
+  {
+    id: uuid('id').defaultRandom().primaryKey(),
+    userId: uuid('user_id')
+      .notNull()
+      .references(() => usersTable.id, { onDelete: 'cascade' }),
+    termsAccepted: boolean('terms_accepted').notNull(),
+    privacyPolicyAccepted: boolean('privacy_policy_accepted').notNull(),
+    acceptedAt: timestamp('accepted_at', { withTimezone: true })
+      .defaultNow()
+      .notNull(),
+    termsVersion: varchar('terms_version', { length: 32 }).notNull(),
+    privacyPolicyVersion: varchar('privacy_policy_version', {
+      length: 32,
+    }).notNull(),
+    ipAddress: text('ip_address'),
+    userAgent: text('user_agent'),
+    source: varchar('source', { length: 32 }).notNull().default('web'),
+  },
+  (table) => [
+    index('user_consents_userId_idx').on(table.userId),
+    uniqueIndex('user_consents_user_versions_unique').on(
+      table.userId,
+      table.termsVersion,
+      table.privacyPolicyVersion,
+    ),
+  ],
+);
+
 export const userRelations = relations(usersTable, ({ many }) => ({
   sessions: many(session),
   accounts: many(account),
+  consents: many(userConsents),
 }));
+
+export const userConsentRelations = relations(userConsents, ({ one }) => ({
+  user: one(usersTable, {
+    fields: [userConsents.userId],
+    references: [usersTable.id],
+  }),
+}));
+
+export type UserConsentRecord = typeof userConsents.$inferSelect;
+export type NewUserConsentRecord = typeof userConsents.$inferInsert;
 
 export const sessionRelations = relations(session, ({ one }) => ({
   user: one(usersTable, {
