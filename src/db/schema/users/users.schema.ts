@@ -6,6 +6,7 @@ import {
   boolean,
   timestamp,
   uniqueIndex,
+  text,
 } from 'drizzle-orm/pg-core';
 
 export const userRoleEnum = pgEnum('user_role', [
@@ -19,12 +20,11 @@ export const usersTable = pgTable(
   {
     // Primary Key
     id: uuid('id').defaultRandom().primaryKey(),
+    name: text('name').notNull(),
     email: varchar('email', { length: 255 }),
     mobile: varchar('mobile', { length: 15 }),
-    passwordHash: varchar('password_hash', {
-      length: 255,
-    }),
     role: userRoleEnum('role').notNull().default('USER'),
+    image: text('image'),
     emailVerified: boolean('email_verified').notNull().default(false),
     mobileVerified: boolean('mobile_verified').notNull().default(false),
     isActive: boolean('is_active').notNull().default(true),

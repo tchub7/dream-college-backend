@@ -15,6 +15,13 @@
       "when": 1798631037436,
       "tag": "0001_far_malice",
       "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "7",
+      "when": 1798787915300,
+      "tag": "0002_hard_night_nurse",
+      "breakpoints": true
     }
   ]
 }
