@@ -1,9 +1,14 @@
 import * as schema from './../db/schema/users/users.schema.js';
-import { betterAuth } from 'better-auth';
+import { apple, betterAuth } from 'better-auth';
 import { drizzleAdapter } from '@better-auth/drizzle-adapter';
 
 import { db } from './database.js';
 import { env } from './env.js';
+import {
+  account,
+  session,
+  verification,
+} from '../db/schema/auth/auth.schema.js';
 
 const socialProviders = {
   ...(env.GOOGLE_CLIENT_ID && env.GOOGLE_CLIENT_SECRET
@@ -23,6 +28,7 @@ const socialProviders = {
         },
       }
     : {}),
+  ...{},
 };
 
 export const auth = betterAuth({
@@ -33,8 +39,21 @@ export const auth = betterAuth({
     schema: {
       ...schema,
       user: schema.usersTable,
+      session,
+      account,
+      verification,
     },
   }),
+  advanced: {
+    database: {
+      generateId: false,
+    },
+    defaultCookieAttributes: {
+      httpOnly: true,
+      secure: env.NODE_ENV === 'production',
+      sameSite: 'lax',
+    },
+  },
 
   secret: env.BETTER_AUTH_SECRET,
 
@@ -60,16 +79,21 @@ export const auth = betterAuth({
         input: false,
         defaultValue: 'USER',
       },
+      mobile: {
+        type: 'string',
+        required: false,
+      },
+      mobileVerified: {
+        type: 'boolean',
+        defaultValue: false,
+        input: false,
+      },
+      isActive: {
+        type: 'boolean',
+        defaultValue: true,
+        input: false,
+      },
     },
   },
-
   socialProviders,
-
-  advanced: {
-    defaultCookieAttributes: {
-      httpOnly: true,
-      secure: env.NODE_ENV === 'production',
-      sameSite: 'lax',
-    },
-  },
 });
