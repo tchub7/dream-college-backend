@@ -139,7 +139,7 @@ export async function uploadStoredFile(
   const response = await fetch(`${url}/storage/v1/object/${encodeURIComponent(bucket)}/${objectPath}`, {
     method: 'POST',
     headers: storageHeaders(key, contentType),
-    body: bytes,
+    body: new Uint8Array(bytes),
     cache: 'no-store',
   });
   await ensureStorageSuccess(response);

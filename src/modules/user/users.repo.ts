@@ -12,9 +12,11 @@ import { HTTP_STATUS } from '../../constants/httpStatus.js';
 
 const safeUserSelection = {
   id: usersTable.id,
+  name: usersTable.name,
   email: usersTable.email,
   mobile: usersTable.mobile,
   role: usersTable.role,
+  image: usersTable.image,
   emailVerified: usersTable.emailVerified,
   mobileVerified: usersTable.mobileVerified,
   isActive: usersTable.isActive,
@@ -32,7 +34,6 @@ export type PatchUserRecord = Partial<
     UserRecord,
     | 'email'
     | 'mobile'
-    | 'passwordHash'
     | 'emailVerified'
     | 'mobileVerified'
     | 'isActive'
@@ -45,7 +46,6 @@ export type AuthUserRecord = Pick<
   | 'email'
   | 'mobile'
   | 'role'
-  | 'passwordHash'
   | 'isActive'
   | 'emailVerified'
 >;
@@ -61,7 +61,7 @@ export const usersRepo = {
     if (!created) {
       throw new ApiError(
         HTTP_STATUS.INTERNAL_SERVER_ERROR,
-        API_MESSAGES.USERS.USER_CREATE_FAILED,
+        API_MESSAGES.USER.CREATE_FAILED,
         'USER_CREATE_FAILED',
       );
     }
@@ -88,7 +88,6 @@ export const usersRepo = {
         email: usersTable.email,
         mobile: usersTable.mobile,
         role: usersTable.role,
-        passwordHash: usersTable.passwordHash,
         isActive: usersTable.isActive,
         emailVerified: usersTable.emailVerified,
       })

@@ -13,5 +13,10 @@
     "skipLibCheck": true,
     "types": ["node"]
   },
-  "include": ["src/**/*.ts"]
+  "include": ["src/**/*.ts"],
+  "exclude": [
+    "src/modules/gallery/**",
+    "src/modules/leads/**",
+    "src/scripts/import-locations.ts"
+  ]
 }

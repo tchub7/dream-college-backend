@@ -1,5 +1,3 @@
-import argon2 from 'argon2';
-
 import type {
   CreateUserInput,
   PatchUserInput,
@@ -24,20 +22,20 @@ function mapAndThrowRepoError(err: unknown): never {
     if (constraint?.includes('email')) {
       throw new ApiError(
         HTTP_STATUS.CONFLICT,
-        API_MESSAGES.USERS.EMAIL_ALREADY_EXISTS,
+        API_MESSAGES.USER.EMAIL_ALREADY_EXISTS,
         'EMAIL_ALREADY_EXISTS',
       );
     }
     if (constraint?.includes('mobile')) {
       throw new ApiError(
         HTTP_STATUS.CONFLICT,
-        API_MESSAGES.USERS.MOBILE_ALREADY_EXISTS,
+        API_MESSAGES.USER.MOBILE_ALREADY_EXISTS,
         'MOBILE_ALREADY_EXISTS',
       );
     }
     throw new ApiError(
       HTTP_STATUS.CONFLICT,
-      API_MESSAGES.USERS.DUPLICATE_USER,
+      API_MESSAGES.USER.DUPLICATE,
       'DUPLICATE_USER',
     );
   }
@@ -47,15 +45,14 @@ function mapAndThrowRepoError(err: unknown): never {
 
 export const usersService = {
   async createUser(input: CreateUserInput): Promise<SafeUserRecord> {
-    const passwordHash = input.password
-      ? await argon2.hash(input.password)
-      : null;
+    const derivedName =
+      input.email?.split('@')[0]?.trim() || input.mobile || 'User';
 
     try {
       return await usersRepo.create({
+        name: derivedName,
         email: input.email ?? null,
         mobile: input.mobile ?? null,
-        passwordHash,
       });
     } catch (err) {
       mapAndThrowRepoError(err);
@@ -67,7 +64,7 @@ export const usersService = {
     if (!user) {
       throw new ApiError(
         HTTP_STATUS.NOT_FOUND,
-        API_MESSAGES.USERS.USER_NOT_FOUND,
+        API_MESSAGES.USER.NOT_FOUND,
         'USER_NOT_FOUND',
       );
     }
@@ -89,7 +86,7 @@ export const usersService = {
       if (!updated) {
         throw new ApiError(
           HTTP_STATUS.NOT_FOUND,
-          API_MESSAGES.USERS.USER_NOT_FOUND,
+          API_MESSAGES.USER.NOT_FOUND,
           'USER_NOT_FOUND',
         );
       }
@@ -119,7 +116,7 @@ export const usersService = {
       if (!updated) {
         throw new ApiError(
           HTTP_STATUS.NOT_FOUND,
-          API_MESSAGES.USERS.USER_NOT_FOUND,
+          API_MESSAGES.USER.NOT_FOUND,
           'USER_NOT_FOUND',
         );
       }
@@ -136,7 +133,7 @@ export const usersService = {
     if (!deleted) {
       throw new ApiError(
         HTTP_STATUS.NOT_FOUND,
-        API_MESSAGES.USERS.USER_NOT_FOUND,
+        API_MESSAGES.USER.NOT_FOUND,
         'USER_NOT_FOUND',
       );
     }
