@@ -129,7 +129,7 @@ export const adminController = {
     });
     let form: FormData;
     try {
-      const parsedRequest = new Request('https://admin-upload.invalid', {
+      const parsedRequest = new globalThis.Request('https://admin-upload.invalid', {
         method: 'POST',
         headers: { 'content-type': multipartType },
         body: new Uint8Array(bytes),
