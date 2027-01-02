@@ -71,6 +71,13 @@
       "when": 1798884467738,
       "tag": "0009_add_enquiry_leads",
       "breakpoints": true
+    },
+    {
+      "idx": 10,
+      "version": "7",
+      "when": 1798887767886,
+      "tag": "0010_upgrade_enquiry_leads",
+      "breakpoints": true
     }
   ]
 }
