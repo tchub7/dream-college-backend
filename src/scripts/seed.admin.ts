@@ -2,6 +2,13 @@ import { eq } from 'drizzle-orm';
 import { db } from '../config/database.js';
 import { usersTable } from '../db/index.js';
 import { auth } from '../config/auth.js';
+import { createConsentToken } from '../utils/legalConsent.js';
+
+import {
+  CONSENT_COOKIE_NAME,
+  CURRENT_TERMS_VERSION,
+  CURRENT_PRIVACY_POLICY_VERSION,
+} from '../constants/legal.js';
 
 async function seedSuperAdmin() {
   const adminEmail = process.env.SEED_ADMIN_EMAIL;
@@ -21,6 +28,10 @@ async function seedSuperAdmin() {
     console.log('Super Admin already exists. Skipping seed.');
     process.exit(0);
   }
+  const { token } = createConsentToken(
+    CURRENT_TERMS_VERSION,
+    CURRENT_PRIVACY_POLICY_VERSION,
+  );
 
   const created = await auth.api.signUpEmail({
     body: {
@@ -28,6 +39,9 @@ async function seedSuperAdmin() {
       email: adminEmail,
       password: adminPassword,
     },
+    headers: new Headers({
+      cookie: `${CONSENT_COOKIE_NAME}=${encodeURIComponent(token)}`,
+    }),
   });
 
   await db
