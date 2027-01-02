@@ -64,6 +64,9 @@ export const auth = betterAuth({
     database: {
       generateId: false,
     },
+    ipAddress: {
+      ipAddressHeaders: ['x-forwarded-for'],
+    },
     defaultCookieAttributes: {
       httpOnly: true,
       secure: isProduction,
